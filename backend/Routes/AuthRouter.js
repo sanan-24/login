@@ -1,7 +1,9 @@
 const router = require("express").Router();
 const { signupValidation, loginValidation } = require("../Middlewares/AuthValidation");
-const {signup}  = require("../Controllers/AuthController");
-router.post("/login", (req, res)=>{
+const {signup, login}  = require("../Controllers/AuthController");
+
+
+router.post("/login", loginValidation, login, (req, res)=>{
     res.send("Login route");
 });
 
